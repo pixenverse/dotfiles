@@ -1,0 +1,7 @@
+[alias]
+	co = checkout
+[user]
+	email = hello@tagisen.com
+	name = Isen
+[core]
+	editor = cursor --wait
