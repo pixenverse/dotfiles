@@ -40,7 +40,6 @@ Full Neovim configuration built for TypeScript/React development, managed by [la
 
 ### iTerm2 (`iterm/`)
 
-- **Preferences** (`com.googlecode.iterm2.plist`) - Full iTerm2 configuration including profiles, fonts, keybindings, and appearance settings. Imported via `defaults import` at install time.
 - **Auto-layout script** (`layout.py`) - Python script that runs on iTerm2 startup via the Scripts/AutoLaunch mechanism. Automatically creates a pane layout for every new window:
 
 ```
@@ -107,10 +106,9 @@ The install script runs through these steps in order:
 5. **Git config** - Symlinks `.gitconfig` and `.gitignore`
 6. **Neovim** - Symlinks the entire `nvim/` directory to `~/.config/nvim`
 7. **GitHub CLI** - Symlinks `config.yml` to `~/.config/gh/`
-8. **iTerm2 preferences** - Imports the plist via `defaults import` (substitutes your home directory automatically)
-9. **iTerm2 layout script** - Symlinks `layout.py` into iTerm2's AutoLaunch scripts directory
-10. **iTerm2 themes** - Opens `.itermcolors` files for import (accept the prompts in iTerm2)
-11. **Neovim plugins** - Runs `Lazy sync` headlessly to install all plugins
+8. **iTerm2 layout script** - Symlinks `layout.py` into iTerm2's AutoLaunch scripts directory
+9. **iTerm2 themes** - Opens `.itermcolors` files for import (accept the prompts in iTerm2)
+10. **Neovim plugins** - Runs `Lazy sync` headlessly to install all plugins
 
 Existing files are backed up with a `.backup` suffix before being replaced.
 
@@ -160,7 +158,6 @@ Then in iTerm2:
 │           ├── navigation.lua          # Telescope, Neo-tree, Harpoon
 │           └── git.lua                 # Gitsigns, Fugitive, Diffview
 ├── iterm/
-│   ├── com.googlecode.iterm2.plist     # Full iTerm2 preferences
 │   ├── layout.py                       # Auto-launch pane layout script
 │   ├── iterm-layout.applescript        # AppleScript version of layout
 │   └── themes/
