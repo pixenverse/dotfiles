@@ -8,7 +8,7 @@ plugins=(git)
 source $ZSH/oh-my-zsh.sh
 
 # Aliases
-alias vrapida="cd ~/Development/Tagisen/vrapida-tech/vrapida-web/"
+# alias myproject="cd ~/Development/your-project/"
 
 # Google Cloud SDK (conditional)
 if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then
