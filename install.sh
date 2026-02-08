@@ -87,7 +87,22 @@ mkdir -p "$HOME/.config/gh"
 link_file "$DOTFILES_DIR/gh/config.yml" "$HOME/.config/gh/config.yml"
 
 # -----------------------------------------------------------
-# 8. iTerm2 layout script
+# 8. iTerm2 preferences
+# -----------------------------------------------------------
+if [ -d "/Applications/iTerm.app" ]; then
+  info "Importing iTerm2 preferences..."
+  # Replace CHANGEME placeholder with current user's home directory
+  sed "s|/Users/CHANGEME|$HOME|g" "$DOTFILES_DIR/iterm/com.googlecode.iterm2.plist" \
+    > /tmp/iterm2-prefs.plist
+  defaults import com.googlecode.iterm2 /tmp/iterm2-prefs.plist
+  rm /tmp/iterm2-prefs.plist
+  info "iTerm2 preferences imported (restart iTerm2 to apply)"
+else
+  warn "iTerm2 not found - skipping preferences import"
+fi
+
+# -----------------------------------------------------------
+# 9. iTerm2 layout script
 # -----------------------------------------------------------
 ITERM_SCRIPTS_DIR="$HOME/Library/Application Support/iTerm2/Scripts/AutoLaunch"
 if [ -d "$HOME/Library/Application Support/iTerm2" ] || [ -d "/Applications/iTerm.app" ]; then
@@ -99,7 +114,7 @@ else
 fi
 
 # -----------------------------------------------------------
-# 9. iTerm2 themes
+# 10. iTerm2 themes
 # -----------------------------------------------------------
 if [ -d "/Applications/iTerm.app" ]; then
   info "Installing iTerm2 color themes..."
@@ -116,7 +131,7 @@ else
 fi
 
 # -----------------------------------------------------------
-# 10. Neovim plugins (first launch)
+# 11. Neovim plugins (first launch)
 # -----------------------------------------------------------
 info "Installing Neovim plugins (this may take a moment)..."
 nvim --headless "+Lazy! sync" +qa 2>/dev/null || warn "Neovim plugin sync had issues (will resolve on first open)"
