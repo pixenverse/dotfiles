@@ -5,6 +5,7 @@ tap "libsql/sqld"
 tap "stripe/stripe-cli"
 tap "supabase/tap"
 tap "tursodatabase/tap"
+tap "homebrew/cask-fonts"
 
 # Core tools
 brew "neovim"
@@ -32,4 +33,7 @@ brew "supabase/tap/supabase"
 brew "tursodatabase/tap/turso"
 
 # Casks
+cask "iterm2"
+cask "cursor"
+cask "font-jetbrains-mono-nerd-font"
 cask "ngrok"

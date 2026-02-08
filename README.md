@@ -84,6 +84,8 @@ Core tools installed via `brew bundle`:
 - **Infrastructure:** terraform, k9s, kustomize, skaffold
 - **Databases:** turso, supabase
 - **Services:** stripe CLI, railway, ngrok
+- **Apps:** iTerm2, Cursor (editor)
+- **Fonts:** JetBrains Mono Nerd Font (icons in Neovim/terminal)
 - **Other:** act (GitHub Actions local runner), circleci, cloc, ffmpeg
 
 ## Installation
@@ -174,7 +176,7 @@ Then in iTerm2:
 - macOS (tested on Apple Silicon)
 - Git
 - Internet connection (for Homebrew, Oh My Zsh, and plugin installs)
-- [iTerm2](https://iterm2.com/) (optional but recommended - install before running the script)
+- [iTerm2](https://iterm2.com/) (installed automatically via Brewfile)
 
 ## Updating
 
